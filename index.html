@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>DNS Price Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">↓</span><span>DNS <b>Price Tracker</b></span></a>
+    <span class="status"><i></i> Локальное хранилище</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">УМНЫЙ МОНИТОРИНГ ПОКУПОК</p>
+        <h1>Следи за ценами.<br><span>Покупай выгоднее.</span></h1>
+        <p class="hero-copy">Добавляй товары из DNS, записывай изменения цены и смотри историю в одном месте.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">↘</div>
+    </section>
+
+    <section class="stats" aria-label="Статистика">
+      <article class="stat-card"><span>Товаров</span><strong id="totalCount">0</strong><small>в списке</small></article>
+      <article class="stat-card"><span>Снижение цены</span><strong id="downCount">0</strong><small>товаров дешевле</small></article>
+      <article class="stat-card"><span>Минимальная цена</span><strong id="lowestPrice">—</strong><small>среди записей</small></article>
+    </section>
+
+    <section class="panel add-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">НОВОЕ НАБЛЮДЕНИЕ</p><h2>Добавить товар</h2></div>
+        <span class="plus">＋</span>
+      </div>
+      <form id="addForm" class="add-form">
+        <label>Название товара<input id="productName" required maxlength="100" placeholder="Например, GeForce RTX 5070"></label>
+        <label>Ссылка на DNS<input id="productUrl" type="url" placeholder="https://www.dns-shop.ru/product/..."></label>
+        <label>Текущая цена, ₽<input id="productPrice" type="number" min="0.01" step="0.01" required placeholder="59999"></label>
+        <button class="primary-btn" type="submit">＋ Добавить товар</button>
+      </form>
+      <p class="hint">Добавление ссылки не запускает автоматический сбор цены: укажи цену вручную. Данные хранятся в этом браузере.</p>
+    </section>
+
+    <section class="products-section">
+      <div class="section-heading list-heading">
+        <div><p class="eyebrow">ТВОЙ СПИСОК</p><h2>Отслеживаемые товары</h2></div>
+        <span id="productCountLabel" class="count-label">0 товаров</span>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">⌁</div>
+        <h3>Пока нет товаров</h3>
+        <p>Добавь первый товар, чтобы начать вести историю цен.</p>
+      </div>
+      <div id="productList" class="product-list"></div>
+    </section>
+
+    <footer>
+      <p>DNS Price Tracker · Неофициальный пользовательский проект</p>
+      <p>Сайт не связан с DNS и не получает цены автоматически.</p>
+    </footer>
+  </main>
+
+  <dialog id="historyDialog" class="history-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">ИСТОРИЯ ИЗМЕНЕНИЙ</p><h2 id="dialogTitle">Товар</h2></div>
+      <button id="closeDialog" class="icon-btn" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="chart-wrap"><svg id="priceChart" viewBox="0 0 640 250" role="img" aria-label="График истории цены"></svg></div>
+    <div id="historySummary" class="history-summary"></div>
+    <form id="updateForm" class="update-form">
+      <label>Записать новую цену, ₽<input id="newPrice" type="number" min="0.01" step="0.01" required placeholder="Например, 57999"></label>
+      <button class="primary-btn" type="submit">Сохранить цену</button>
+    </form>
+    <div id="historyRows" class="history-rows"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
